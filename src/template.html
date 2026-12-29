@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Créez gratuitement votre CV professionnel pour un stage ou un emploi. Pour les stagiaires et lauréats de l’ISTA Route Agouray, Meknès.">
+<meta property="og:title" content="Générateur de CV – ISTA Route Agouray">
+<meta property="og:description" content="Créez gratuitement votre CV professionnel pour un stage ou un emploi. Pour les stagiaires et lauréats de l’ISTA Route Agouray, Meknès.">
+<meta property="og:locale" content="fr_MA">
+<meta name="theme-color" content="#0e4a66">
+<meta name="author" content="ELKHALIDI – ISTA ROUTE AGOURAY">
+<title>Générateur de CV – ISTA Route Agouray Meknès</title>
+<style>
+/*FONTS*/
+:root{--ink:#17242e;--mut:#566773;--line:#cfd8de;--bg:#e9eef1;--pri:#0e4a66;--sig:#f2a900;--err:#a52a1a;--c:#0e4a66}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.top{height:60px;background:var(--pri);color:#fff;display:flex;align-items:center;gap:16px;padding:0 24px;border-bottom:4px solid var(--sig)}
+.top b{font:600 20px Barlow,sans-serif}.top span{opacity:.85;font-size:15px}.top em{margin-left:auto;font-style:normal;font-size:14px;opacity:.85}
+.app{display:grid;grid-template-columns:minmax(420px,660px) 1fr;height:calc(100vh - 60px)}
+.form{background:#fff;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+.steps{display:flex;border-bottom:1px solid var(--line);padding:0 8px;overflow-x:auto;flex:none}
+.steps button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:12px 6px 9px;color:var(--mut);cursor:pointer;font:500 14.5px Barlow,sans-serif;white-space:nowrap}
+.steps button[aria-current]{color:var(--pri);border-color:var(--sig);font-weight:700}
+.body{flex:1;overflow:auto;padding:24px 28px 40px}
+.nav{display:flex;justify-content:space-between;gap:12px;padding:12px 28px;border-top:1px solid var(--line);flex:none}
+h1{font:700 26px/1.2 Barlow,sans-serif;margin:0 0 4px}
+h3{font:600 18px Barlow,sans-serif;margin:28px 0 8px}
+.lead{color:var(--mut);margin:0 0 20px;max-width:60ch}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.w{grid-column:1/-1}
+label.f{display:block;font-weight:600;font-size:15px}
+label.f small,.hint{font-weight:400;color:var(--mut);font-size:14px}
+label.f input,label.f select,label.f textarea,.edit{display:block;width:100%;margin-top:4px;padding:9px 11px;border:1px solid #8c9ca7;border-radius:4px;background:#fff;font-weight:400;font-size:16px}
+textarea{resize:vertical;min-height:84px}
+.add{display:block;width:100%;margin:4px 0 6px;padding:9px 11px;border:1px solid var(--pri);border-radius:4px;background:#eef5f8;color:var(--pri);font-size:16px;font-weight:400}
+.cp{padding:8px 28px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;flex:none}
+.warn{color:var(--err);font-weight:400;font-size:14px;display:block}
+.btn{border:1px solid var(--pri);background:#fff;color:var(--pri);border-radius:4px;padding:9px 16px;font-weight:600;cursor:pointer}
+.btn:hover{background:#e8f1f5}.btn.p{background:var(--pri);color:#fff}.btn.p:hover{background:#0a384e}
+.lnk{background:none;border:0;color:var(--pri);text-decoration:underline;cursor:pointer;padding:4px 2px;font-size:15px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.big label{border:2px solid var(--line);border-radius:6px;padding:14px 16px;cursor:pointer;display:flex;gap:10px}
+.big label:has(:checked){border-color:var(--pri);background:#eef5f8}.big strong{display:block;font:600 18px Barlow,sans-serif}
+.big input,.sk input{accent-color:var(--pri);width:18px;height:18px;margin:4px 0 0;flex:none}
+.sk{list-style:none;margin:8px 0;padding:0}.sk li{border-bottom:1px solid var(--line);padding:9px 0;display:flex;gap:10px;align-items:flex-start}
+.sk label{flex:1;cursor:pointer}.sk .edit{flex:1;margin:0;min-height:60px}
+.card{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:10px 0;background:#f8fafb}
+.sw{display:flex;gap:10px}.sw button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #8c9ca7;cursor:pointer}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.todo{border-left:4px solid var(--sig);background:#fff8e6;padding:10px 16px;margin:16px 0}.todo ul{margin:4px 0;padding-left:18px}
+.ph{display:flex;gap:14px;align-items:center}.pick{position:relative;overflow:hidden;display:inline-block}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.pick:focus-within{outline:3px solid var(--sig);outline-offset:2px}a.btn{display:inline-block;text-decoration:none}.todo.ok{border-color:#1d5c43;background:#eef7f2}.todo p{margin:8px 0}
+.vis{background:#fff3d0;border-bottom:1px solid var(--sig);padding:10px 16px;font-size:15px}
+.ph img{width:72px;height:72px;object-fit:cover;border-radius:4px}
+.view{overflow:auto;padding:24px;min-width:0}
+.info{max-width:794px;margin:0 auto 10px;color:var(--mut);font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.wrap{margin:0 auto;position:relative;box-shadow:0 2px 14px #17242e33}
+.tab{display:none}
+@media(max-width:960px){
+ .top{padding:0 14px}.top span{display:none}
+ .app{display:block;height:auto;padding-bottom:62px}.form{border:0}.body{overflow:visible;padding:20px 16px}.nav{padding:12px 16px}
+ .view{position:absolute;left:-9999px;width:100vw;padding:14px}
+ .see .form{display:none}.see .view{position:static}
+ .tab{display:block;position:fixed;bottom:0;left:0;right:0;padding:9px 16px;background:#fff;border-top:1px solid var(--line);z-index:5}.tab .btn{width:100%}
+}
+@media(max-width:480px){.g,.big{grid-template-columns:1fr}}
+/* ---- CV ---- */
+.cv{--s:1;width:210mm;min-height:296.5mm;background:#fff;color:#1d262c;position:relative;font:calc(10.4pt*var(--s))/1.42 "Source Sans 3",Arial,sans-serif;transform-origin:0 0;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-wrap:anywhere}
+.cv *{margin:0}.cv ul{list-style:none;padding:0}
+.cv .n{font:700 calc(25pt*var(--s))/1.08 Barlow,Arial,sans-serif}
+.cv .t{font:500 calc(13pt*var(--s))/1.25 Barlow,Arial,sans-serif;margin-top:1.2mm}
+.cv .o{margin-top:1.6mm}
+.cv h2{font:700 calc(12.5pt*var(--s))/1.2 Barlow,Arial,sans-serif;color:var(--c);padding-top:calc(4.4mm*var(--s));margin-bottom:calc(1.5mm*var(--s))}
+.cv .b{padding-bottom:calc(1.1mm*var(--s))}
+.cv .x{padding-bottom:calc(2.6mm*var(--s))}
+.cv .x:last-child{padding-bottom:0}.cv .x>div:first-child{display:flex;justify-content:space-between;gap:5mm}.cv b{font-weight:650}.cv .x span{white-space:nowrap;color:#52616b}
+.cv .org{color:#3d4a53}.cv .d{white-space:pre-line}
+.cv li.k{padding-left:4mm;position:relative}.cv li.k:before{content:"";position:absolute;left:0;top:.55em;width:1.6mm;height:1.6mm;background:var(--c)}
+.cv li.k{position:static;background:linear-gradient(var(--c),var(--c)) 0 .55em/1.6mm 1.6mm no-repeat;background-origin:content-box;padding-left:0;text-indent:0}
+.cv li.k:before{display:none}.cv li.k>i{font-style:normal;display:block;padding-left:4mm}
+.cv img{object-fit:cover;display:block}
+
+.cv .duo{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm}
+/* latéral */
+.m1{display:grid;grid-template-columns:66mm 1fr;background:linear-gradient(90deg,var(--c) 66mm,#fff 66mm)}
+.m1 .side{color:#fff;padding:12mm 8mm 8mm}.m1 .side h2{color:#fff;border-bottom:.3mm solid #ffffff80;padding-bottom:1mm}.m1 .side li.k{background:none}.m1 .side li.k>i{padding-left:0}
+.m1 .side img{width:38mm;height:46mm;border-radius:1.5mm;margin-bottom:2mm}
+.m1 .main{padding:12mm 11mm 8mm 10mm}.m1 .n{color:var(--c)}
+/* classique */
+.m2 .main{padding:13mm 16mm 9mm}.m2 .hd{display:flex;gap:7mm;align-items:center;border-bottom:.6mm solid var(--c);padding-bottom:5mm}.m2 .hd>div{flex:1}
+.m2 .hd img,.m3 .hd img{width:29mm;height:35mm}.m2 .ct,.m3 .ct{display:flex;flex-wrap:wrap;gap:.6mm 5mm;margin-top:2mm}.m2 .n{color:var(--c)}
+.m2 .line li,.m3 .line li{display:inline}.m1 .sp{display:none}
+.m2 .line li.k,.m3 .line li.k{background:none}.m2 .line li>i,.m3 .line li>i{display:inline;padding:0;font-style:normal}
+/* bandeau */
+.m3 .hd{background:var(--c);color:#fff;padding:11mm 15mm 9mm;display:flex;gap:7mm;align-items:center}.m3 .hd>div{flex:1}
+.m3 .main{padding:3mm 15mm 9mm}.m3 h2{border-bottom:.3mm solid #c4ced5;padding-bottom:.8mm}
+@page{size:A4;margin:0}
+@media print{
+ html,body{background:#fff;height:auto}.top,.form,.info,.tab{display:none!important}
+ .app{display:block;height:auto;padding:0}.view,.see .view{position:static!important;padding:0;overflow:visible;width:auto}
+ .wrap{width:auto!important;height:auto!important;box-shadow:none;margin:0}.cv{transform:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top"><b>Générateur de CV</b><span>ISTA Route Agouray, Meknès</span><em id="saved" role="status"></em></header>
+<div class="app" id="app">
+ <main class="form"><nav class="steps" id="steps" aria-label="Étapes"></nav><div class="body" id="body"></div><div class="nav" id="nav"></div><footer class="cp">© 2026 ELKHALIDI – ISTA ROUTE AGOURAY</footer></main>
+ <section class="view" id="view" aria-label="Aperçu du CV"><div class="info"><span>Aperçu du CV</span><span id="pg"></span></div><div class="wrap" id="wrap"><article id="cv"></article></div></section>
+</div>
+<div class="tab"><button class="btn p" id="tab">Voir le CV</button></div>
+
+<script>
+/* ===== FILIÈRES ET COMPÉTENCES (source : Filieres_OFPPT_ISTARA.xlsx) =====
+   On peut corriger, ajouter ou retirer une ligne entre guillemets. */
+const FILIERES = /*DATA*/;
+/* Filières proposées pour les autres diplômes (tous les établissements du fichier Excel) */
+const NIVEAUX = /*NIVEAUX*/;
+</script>
+<script>
+/*PROP*/
+</script>
+<script>/*JSPDF*/</script>
+<script>
+/*POLICES*/
+const ISTA="ISTA Route Agouray, Meknès";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const vide=()=>({but:"stage",stageType:"stage de fin de formation",duree:"1 mois",debut:"",poste:"",contrat:"",prenom:"",nom:"",tel:"",email:"",ville:"",naissance:"",nationalite:"",permis:"",lien:"",photo:"",statut:"2",filiere:"",promo:"",formations:[],comp:{},perso:"",logiciels:"",exp:[],langues:[{l:"Arabe",n:"M"},{l:"Français",n:""}],qual:"",interets:"",accroche:null,ton:"0",accord:"m",modele:"1",couleur:"#0e4a66"});
+const CLE="cv-ista-agouray";
+let S=vide(),step=0,edit=null;try{step=Math.min(6,Math.max(0,+sessionStorage.getItem(CLE)||0))}catch(e){}
+/* n'accepte d'un fichier que les champs connus, du bon type */
+function charger(o){const v=vide();if(!o||typeof o!="object")return v;
+ for(const k in v){if(k=="accroche"){if(typeof o[k]=="string")v[k]=o[k]}else if(typeof o[k]==typeof v[k]&&Array.isArray(o[k])==Array.isArray(v[k])&&o[k]!==null)v[k]=o[k]}
+ if(Array.isArray(o.qualites)&&!v.qual)v.qual=o.qualites.filter(x=>typeof x=="string").join("\n");
+ if(typeof o.outils=="string"&&!v.logiciels)v.logiciels=o.outils;
+ v.langues=v.langues.filter(x=>x&&typeof x=="object").map(x=>{const d=["ec","li","co","or","re"].map(k=>x[k]).filter(k=>/^[ABC][12]$/.test(k)),q=y=>d.filter(z=>z==y).length;return{l:String(x.l||""),n:x.n=="Langue maternelle"||x.n=="M"?"M":/^[ABC][12]$/.test(x.n)?x.n:d.sort((a,b)=>q(b)-q(a)||(a<b?-1:1))[0]||""}});
+ v.formations=v.formations.filter(x=>x&&typeof x=="object");v.exp=v.exp.filter(x=>x&&typeof x=="object");v.langues=v.langues.filter(x=>x&&typeof x=="object");
+ if(!/^#[0-9a-f]{6}$/i.test(v.couleur))v.couleur="#0e4a66";if(v.ton!="1")v.ton="0";if(!/^[123]$/.test(v.modele))v.modele="1";if(!/^data:image\/(jpeg|png);base64,/.test(v.photo))v.photo="";
+ if(v.filiere&&!FILIERES.some(f=>f.code==v.filiere))v.filiere="";return v}
+try{S=charger(JSON.parse(localStorage.getItem(CLE)))}catch(e){}
+function sauver(){try{localStorage.setItem(CLE,JSON.stringify(S));$("#saved").textContent="Enregistré sur cet appareil"}catch(e){$("#saved").textContent="Non enregistré : pensez à sauvegarder le fichier"}}
+
+const F=()=>FILIERES.find(f=>f.code==S.filiere);
+const lignes=t=>String(t||"").split("\n").map(x=>x.trim()).filter(Boolean);
+const elide=(m,s)=>(/^[aeiouyhàâéèêëîïôûœ]/i.test(s)?m.slice(0,-1)+"’":m+" ")+s;
+const competences=()=>{const f=F(),c=S.comp[S.filiere]||{};return[...(f?f.competences.map((_,i)=>c[i]).filter(Boolean):[]),...lignes(S.perso)]};
+const diplome=f=>!f.diplomante?`Formation qualifiante : ${f.nom}`:f.nom.startsWith(f.niveau)?f.nom:`${f.niveau}, filière ${f.nom}`;
+function dispo(d){d=d.trim().replace(/^(à partir (du|de|d['’])|dès( le)?)\s*/i,"");if(!d)return"";if(/^imm/i.test(d))return"immédiatement";d=d.replace(/^[A-ZÉ]/,c=>c.toLowerCase());return"à partir "+(/^\d/.test(d)?"du "+d:elide("de",d))}
+function recherche(){return S.but=="stage"?[S.stageType,S.duree&&"durée : "+S.duree,S.debut&&"disponible "+dispo(S.debut)]:[S.poste?"poste : "+S.poste:"emploi",S.contrat,S.debut&&"disponible "+dispo(S.debut)]}
+function accrocheAuto(){const f=F();if(!f)return"";let q;
+ if(f.diplomante)q=S.statut=="L"?`Titulaire du diplôme de ${diplome(f)}, obtenu à l’ISTA Route Agouray de Meknès`:`Stagiaire en ${S.statut}${S.statut=="1"?"re":"e"} année (${diplome(f)}) à l’ISTA Route Agouray de Meknès`;
+ else q=S.statut=="L"?`Titulaire d’une attestation de formation « ${f.nom} » de l’ISTA Route Agouray de Meknès`:`En formation qualifiante « ${f.nom} » à l’ISTA Route Agouray de Meknès`;
+ let r=S.but=="stage"?`je recherche un ${S.stageType}${S.duree?" d’une durée "+(S.duree=="1 mois"?"d’un mois":elide("de",S.duree)):""}`:S.poste?`je recherche un poste ${elide("de",S.poste.trim().replace(/^[A-ZÀ-Ý](?=[a-zà-ÿ])/,c=>c.toLowerCase()))}${S.contrat?" ("+S.contrat+")":""}`:`je recherche un emploi${S.contrat?" ("+S.contrat+")":""} dans mon domaine`;
+ const d=dispo(S.debut);if(d)r+=d=="immédiatement"?", avec une disponibilité immédiate":", "+d;
+ const fin=S.but=="stage"?" Je souhaite mettre en pratique les acquis de ma formation et apprendre au contact de vos équipes.":" Je souhaite mettre les compétences acquises en formation au service de votre entreprise.";
+ return`${q}, ${r}.`+(S.ton=="1"?fin:"")}
+
+/* ---------- formulaire ---------- */
+const ETAPES=["Objectif","Identité","Formation","Compétences","Expérience","Atouts","Finaliser"];
+const val=k=>k.split(".").reduce((o,p)=>o?.[p],S);
+const inp=(k,l,o={})=>`<label class="f ${o.w?"w":""}">${l}${o.h?` <small>${o.h}</small>`:""}${o.area?`<textarea data-k="${k}" placeholder="${esc(o.p)}">${esc(val(k))}</textarea>`:`<input data-k="${k}" type="${o.t||"text"}" value="${esc(val(k))}" placeholder="${esc(o.p)}" ${o.a?`autocomplete="${o.a}"`:""} ${o.list?`list="${o.list}"`:""}>`}<span class="warn" data-w="${k}"></span></label>`;
+/* mul : zone de texte + menu qui ajoute une ligne ; cho : menu avec « Autre » qui ouvre la saisie libre */
+const AUTRE=new Set();
+const opts=(k,a)=>`<option value="">Ajouter une proposition…</option>`+a.filter(v=>!lignes(val(k)).includes(v)).map(v=>`<option>${esc(v)}</option>`).join("");
+const mul=(k,l,h,a)=>`<div class="w">${inp(k,l,{area:1,h})}${a.length?`<select class="add" data-add="${k}" data-l="${esc(JSON.stringify(a))}" aria-label="${l} : ajouter une proposition">${opts(k,a)}</select>`:""}</div>`;
+const cho=(k,l,a,w)=>{if(!a.length)return inp(k,l,{w});const v=val(k)||"",au=AUTRE.has(k)||(v&&!a.includes(v));
+ return`<div class="${w?"w":""}"><label class="f">${l}<select data-ch="${k}"><option value="">Choisir…</option>${a.map(x=>`<option ${!au&&x==v?"selected":""}>${esc(x)}</option>`).join("")}<option value="*" ${au?"selected":""}>Autre (à écrire)</option></select></label>${au?`<label class="f"><input data-k="${k}" value="${esc(v)}" aria-label="${l.replace(/<[^>]+>/g,"")}" placeholder="Écrire ici"></label>`:""}</div>`};
+/* filière d'un autre diplôme : liste selon le niveau, saisie libre pour le bac professionnel ou un diplôme « Autre » */
+const nivDe=t=>NIVEAUX[String(t||"").replace("Diplôme de ","")];
+const estBacPro=t=>t=="Baccalauréat professionnel";
+const champFil=(x,i)=>{const k=`formations.${i}.filiere`;return nivDe(x.titre)?cho(k,"Filière du diplôme",nivDe(x.titre),1):estBacPro(x.titre)?inp(k,"Spécialité du baccalauréat",{w:1}):AUTRE.has(`formations.${i}.titre`)||(x.titre&&!PROP.diplomes.includes(x.titre))?inp(k,"Filière ou spécialité",{w:1,h:"(facultatif)"}):""};
+const nomDip=x=>x.titre+(String(x.filiere||"").trim()?(estBacPro(x.titre)?", spécialité ":", filière ")+x.filiere.trim():"");
+/* cadre européen commun de référence pour les langues (CECR) */
+const CECR=[["A1","A1 – Débutant"],["A2","A2 – Élémentaire"],["B1","B1 – Intermédiaire"],["B2","B2 – Intermédiaire avancé"],["C1","C1 – Avancé"],["C2","C2 – Maîtrise"]];
+const clef=p=>{p=String(p||"").toLowerCase();if(/présent|aujourd|en cours|actuel/.test(p))return 1e6;const a=p.match(/(?:19|20)\d\d/g);if(!a)return null;const M=["janv","févr","mars","avr","mai","juin","juil","août","sept","oct","nov","déc"];let m=0,pos=-1;M.forEach((x,i)=>{const q=p.lastIndexOf(x);if(q>pos){pos=q;m=i+1}});const n=p.match(/(\d{1,2})[\/.-](?:19|20)\d\d\D*$/);if(n)m=+n[1];return a.at(-1)*12+m};
+/* ordre chronologique inversé, si toutes les dates sont lisibles */
+const inverse=(a,k)=>a.every(x=>clef(x[k])!==null)?[...a].sort((x,y)=>clef(y[k])-clef(x[k])):a;
+const metier=()=>PROP.metiers[PROP.filieres[S.filiere]?.[0]];
+const postes=()=>(PROP.filieres[S.filiere]||[]).slice(1).map(x=>{const[m,s]=x.split("|"),i=s.indexOf(" "),f=i<0?s:s.slice(0,i),q=i<0?"":s.slice(i);return(S.accord=="f"?f:m)+q});
+const titres=t=>{const m=metier();return!m?[]:t=="Emploi"?postes():t=="Bénévolat"?[]:t=="Projet"?m.projets:m.stages};
+const sel=(k,l,op,o={})=>`<label class="f ${o.w?"w":""}">${l}<select data-k="${k}" ${o.r?"data-r":""}>${op.map(x=>{const[v,t]=Array.isArray(x)?x:[x,x||"—"];return`<option value="${esc(v)}" ${val(k)==v?"selected":""}>${esc(t)}</option>`}).join("")}</select></label>`;
+const radio=(v,t,d)=>`<label><input type="radio" name="but" data-k="but" data-r value="${v}" ${S.but==v?"checked":""}><span><strong>${t}</strong>${d}</span></label>`;
+const VUES=[
+()=>{const niv=[...new Set(FILIERES.map(f=>f.groupe))],f=F();return`<h1>À quoi servira ce CV ?</h1><p class="lead">Votre filière permet de vous proposer des réponses toutes prêtes dans la suite du formulaire.</p>
+ <div class="big">${radio("stage","Demander un stage","La formation passe avant l’expérience.")}${radio("emploi","Postuler à un emploi","L’expérience passe avant la formation.")}</div>
+ <div class="g"><label class="f w">Filière à l’ISTA Route Agouray<select data-k="filiere" data-r><option value="">Choisir une filière</option>${niv.map(n=>`<optgroup label="${esc(n)}">${FILIERES.filter(f=>f.groupe==n).map(f=>`<option value="${f.code}" ${f.code==S.filiere?"selected":""}>${esc(f.nom)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+ ${sel("statut","Votre situation",f&&!f.diplomante?[["2","Formation en cours"],["L","Formation terminée"]]:[["1","Stagiaire en 1re année"],["2","Stagiaire en 2e année"],["L","Lauréat (diplôme obtenu)"]])}
+ ${S.but=="stage"?sel("stageType","Type de stage",["stage de découverte","stage de perfectionnement","stage de fin de formation","stage de pré-embauche"])+sel("duree","Durée",["","2 semaines","1 mois","2 mois","3 mois","6 mois"])
+ :(f?sel("accord","Accord du métier",[["m","Masculin"],["f","Féminin"]]):"")+cho("poste","Poste visé",postes(),1)+sel("contrat","Type de contrat",[["","Indifférent"],"CDI","CDD","Intérim"])}
+ ${inp("debut","Disponible à partir de",{p:"mois, date ou « immédiatement »",w:1})}</div>`},
+()=>`<h1>Vos coordonnées</h1><p class="lead">Le téléphone et l’e-mail sont indispensables pour que l’entreprise vous réponde.</p>
+ <div class="g">${inp("prenom","Prénom",{a:"given-name"})}${inp("nom","Nom",{a:"family-name"})}${inp("tel","Téléphone",{t:"tel",p:"06 12 34 56 78",a:"tel"})}<div>${inp("email","E-mail",{t:"email",p:"prenom.nom@gmail.com",a:"email"})}<select class="add" data-mail aria-label="Compléter l’adresse e-mail"><option value="">Compléter avec…</option>${PROP.mails.map(m=>`<option>${m}</option>`).join("")}</select></div>
+ ${inp("ville","Adresse, ville")}${inp("naissance","Date de naissance",{h:"(facultatif)",p:"15/03/2006"})}${cho("nationalite","Nationalité <small>(facultatif)</small>",["Marocaine"])}${sel("permis","Permis de conduire",[["","Ne pas afficher"],"Permis A","Permis B","Permis C","Permis A et B","Permis B et C"])}${inp("lien","LinkedIn ou site",{h:"(facultatif)"})}</div>
+ <h3>Photo <span class="hint">(facultatif)</span></h3><div class="ph">${S.photo?`<img src="${S.photo}" alt="Votre photo"><label class="btn pick">Changer<input type="file" accept="image/*" data-f="photo"></label><button class="lnk" data-a="nophoto">Retirer</button><span class="hint" id="mphoto" role="status"></span>`:`<label class="btn pick">Choisir une photo<input type="file" accept="image/*" data-f="photo"></label><span class="hint" id="mphoto" role="status">Portrait de face, fond clair.</span>`}</div>`,
+()=>{const f=F();return`<h1>Votre formation</h1><p class="lead">Indiquez la période, puis vos autres diplômes.</p>
+ ${f?`<p><strong>${esc(diplome(f))}</strong><br>${ISTA} <button class="lnk" data-a="go" data-i="0">Modifier la filière</button></p>`:`<p><button class="btn p" data-a="go" data-i="0">Choisir ma filière</button></p>`}
+ <div class="g">${inp("promo","Période de formation",{p:"2025 – 2027",w:1})}</div>
+ <h3>Autres diplômes et formations</h3><p class="hint">Baccalauréat, autre diplôme, certification…</p>${S.formations.map((x,i)=>`<div class="card"><div class="g">${cho(`formations.${i}.titre`,"Diplôme",PROP.diplomes,1)}${champFil(x,i)}${inp(`formations.${i}.lieu`,"Établissement, ville",{p:"Lycée et ville"})}${inp(`formations.${i}.annee`,"Année")}</div><button class="lnk" data-a="del" data-l="formations" data-i="${i}">Supprimer ce diplôme</button></div>`).join("")}<button class="btn" data-a="add" data-l="formations">Ajouter un diplôme</button>`},
+()=>{const f=F(),c=S.comp[S.filiere]||{};return`<h1>Vos compétences</h1>${f?`<p class="lead">Cochez celles que vous maîtrisez vraiment : on peut vous interroger dessus en entretien. Six à huit suffisent en général.</p>
+ <strong>${esc(f.nom)}</strong> <button class="lnk" data-a="all">Tout cocher</button> <button class="lnk" data-a="none">Tout décocher</button>
+ <ul class="sk">${f.competences.map((t,i)=>`<li>${edit==i?`<textarea class="edit" data-k="comp.${f.code}.${i}" aria-label="Reformuler la compétence">${esc(c[i])}</textarea><button class="lnk" data-a="ok">Terminé</button>`:`<input type="checkbox" id="k${i}" data-c="${i}" ${c[i]?"checked":""}><label for="k${i}">${esc(c[i]||t)}</label>${c[i]?`<button class="lnk" data-a="edit" data-i="${i}">Reformuler</button>`:""}`}</li>`).join("")}</ul>`
+ :`<p class="lead">Choisissez d’abord votre filière pour voir ses compétences.</p><button class="btn p" data-a="go" data-i="0">Choisir ma filière</button>`}
+ <div class="g" style="margin-top:22px">${mul("perso","Autres compétences","(une par ligne)",PROP.autres)}${mul("logiciels","Logiciels","(un par ligne)",metier()?.logiciels||["Word","Excel"])}</div>`},
+()=>`<h1>Stages, emplois et projets</h1><p class="lead">Commencez par le plus récent. Sans expérience, un projet réalisé en atelier compte aussi. Les propositions sont des exemples : ne gardez que ce que vous avez réellement fait.</p>
+ ${S.exp.map((x,i)=>`<div class="card"><div class="g">${sel(`exp.${i}.type`,"Type",["Stage","Emploi","Projet","Bénévolat"],{r:1})}${inp(`exp.${i}.periode`,"Période",{p:"Juin – juillet 2026"})}${cho(`exp.${i}.titre`,x.type=="Projet"?"Titre du projet":x.type=="Stage"?"Domaine du stage":"Poste ou mission",titres(x.type),1)}${inp(`exp.${i}.org`,"Entreprise ou établissement, ville",{w:1})}${mul(`exp.${i}.desc`,"Ce que vous avez fait","(une tâche par ligne)",x.type=="Bénévolat"?[]:metier()?.taches||[])}</div><button class="lnk" data-a="del" data-l="exp" data-i="${i}">Supprimer</button></div>`).join("")}<button class="btn" data-a="add" data-l="exp">Ajouter une expérience</button>`,
+()=>`<h1>Langues et atouts</h1><p class="lead">Les langues sont évaluées de A1 à C2, selon le cadre européen de référence.</p><h3>Langues</h3>
+ ${S.langues.map((x,i)=>`<div class="card"><div class="g">${cho(`langues.${i}.l`,"Langue",PROP.langues.filter(l=>l==x.l||!S.langues.some(y=>y.l==l)))}${sel(`langues.${i}.n`,"Niveau général",[["","Choisir…"],["M","Langue maternelle"],...CECR])}</div><button class="lnk" data-a="del" data-l="langues" data-i="${i}">Supprimer cette langue</button></div>`).join("")}<button class="btn" data-a="add" data-l="langues">Ajouter une langue</button>
+ <div class="g" style="margin-top:22px">${mul("qual","Qualités","(trois à cinq, une par ligne)",PROP.qualites)}${mul("interets","Centres d’intérêt","(un par ligne, facultatif)",PROP.interets)}</div>`,
+()=>{const m=manques();return`<h1>Finaliser le CV</h1><p class="lead">Relisez le texte de présentation, choisissez l’apparence, puis enregistrez en PDF.</p>
+ ${m.length?`<div class="todo"><strong>À compléter</strong><ul>${m.map(([t,i])=>`<li><button class="lnk" data-a="go" data-i="${i}">${t}</button></li>`).join("")}</ul></div>`:""}
+ <label class="f" style="margin-bottom:12px">Version du texte<select data-ton>${S.accroche!==null?`<option value="" selected>Texte modifié par vous</option>`:""}${[["0","Texte court"],["1","Ma motivation"]].map(([v,n])=>`<option value="${v}" ${S.accroche===null&&S.ton==v?"selected":""}>${n}</option>`).join("")}</select></label>
+ <label class="f">Présentation <small>(rédigée automatiquement, modifiable)</small><textarea data-acc rows="5">${esc(S.accroche??accrocheAuto())}</textarea></label>${S.accroche!==null?`<button class="lnk" data-a="auto">Revenir au texte automatique</button>`:""}
+ <div style="margin-top:16px">${sel("modele","Modèle",[["1","Deux colonnes"],["2","Une colonne"],["3","Bandeau"]])}</div>
+ <h3>Couleur</h3><div class="sw">${[["#0e4a66","Bleu pétrole"],["#1f3a8a","Bleu"],["#1d5c43","Vert"],["#7a2733","Bordeaux"],["#30383f","Anthracite"]].map(([c,t])=>`<button style="background:${c}" data-a="col" data-i="${c}" aria-label="${t}" title="${t}" aria-pressed="${S.couleur==c}"></button>`).join("")}</div>
+ <h3>Enregistrer</h3><button class="btn p" data-a="pdf">Télécharger le CV en PDF</button> <button class="btn" data-a="print">Imprimer</button><div id="pdfok"></div>
+ <h3>Reprendre plus tard</h3><button class="btn" data-a="exp">Sauvegarder mes réponses</button> <label class="btn pick">Ouvrir une sauvegarde<input type="file" accept=".json,application/json" data-f="open"></label><p class="hint" id="msg">Vos réponses restent sur cet appareil, rien n’est envoyé sur Internet. Sur un ordinateur partagé, effacez-les avant de partir.</p>
+ <button class="lnk" data-a="raz" style="color:var(--err)">Effacer toutes mes réponses</button>`}];
+const telOk=t=>/^(\+212|00212|0)[5-8]\d{8}$/.test(t.replace(/[\s.\-()]/g,"")),mailOk=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.trim());
+function manques(){const m=[];if(!S.prenom.trim()||!S.nom.trim())m.push(["Nom et prénom",1]);if(!S.tel.trim())m.push(["Téléphone",1]);else if(!telOk(S.tel))m.push(["Téléphone à vérifier",1]);if(!mailOk(S.email))m.push([S.email.trim()?"E-mail à vérifier":"E-mail",1]);if(!F())m.push(["Filière",0]);S.formations.forEach(x=>{if((nivDe(x.titre)||estBacPro(x.titre))&&!String(x.filiere||"").trim())m.push([`${estBacPro(x.titre)?"Spécialité":"Filière"} : ${esc(x.titre)}`,2])});if(S.langues.some(x=>x.l&&!x.n))m.push(["Niveau de langue",5]);if(!competences().length)m.push(["Compétences",3]);if(S.but=="emploi"&&!S.poste.trim())m.push(["Poste visé",0]);return m}
+function form(){$("#steps").innerHTML=ETAPES.map((e,i)=>`<button data-a="go" data-i="${i}" ${i==step?'aria-current="step"':""}>${i+1}. ${e}</button>`).join("");
+ $("#body").innerHTML=VUES[step]();
+ $("#nav").innerHTML=(step?`<button class="btn" data-a="go" data-i="${step-1}">Retour</button>`:"<span></span>")+(step<6?`<button class="btn p" data-a="go" data-i="${step+1}">Continuer</button>`:"")}
+function aller(i){step=i;try{sessionStorage.setItem(CLE,i)}catch(e){}edit=null;form();$("#body").scrollTop=0;if(innerWidth<=960)scrollTo(0,0);$("#steps [aria-current]").scrollIntoView({block:"nearest",inline:"center"})}
+
+/* ---------- CV ---------- */
+const sec=(t,h,c="")=>h?`<section class="${c}"><h2>${t}</h2>${h}</section>`:"";
+const liste=(a,sp)=>a.length?`<ul>${a.map((x,i)=>`<li class="k b"><i>${esc(x)}${sp&&i<a.length-1?'<span class="sp"> · </span>':""}</i></li>`).join("")}</ul>`:"";
+const bloc=(t,p,o,d)=>`<div class="x b"><div><b>${esc(t)}</b><span>${esc(p)}</span></div>${o?`<div class="org">${esc(o)}</div>`:""}${d?.length>1?`<ul>${d.map(x=>`<li class="k"><i>${esc(x)}</i></li>`).join("")}</ul>`:d?.length?`<div>${esc(d[0])}</div>`:""}</div>`;
+function cv(){const f=F(),el=$("#cv"),acc=(S.accroche??accrocheAuto()).trim();
+ const nom=`<div class="n">${esc((S.prenom.trim()+" "+S.nom.trim().toLocaleUpperCase("fr")).trim()||"Prénom NOM")}</div>`;
+ const titre=S.but=="emploi"&&S.poste.trim()?S.poste.trim().replace(/^./,c=>c.toLocaleUpperCase("fr")):f?f.nom:"";
+ const r=recherche().filter(Boolean).join(" · "),tete=nom+(titre?`<div class="t">${esc(titre)}</div>`:"")+`<div class="o">${esc(S.but=="emploi"&&S.poste.trim()?recherche().slice(1).filter(Boolean).join(" · ").replace(/^./,c=>c.toUpperCase()):r[0].toUpperCase()+r.slice(1))}</div>`;
+ const ct=[["Téléphone",S.tel],["E-mail",S.email],["Adresse",S.ville],["Date de naissance",S.naissance],["Nationalité",S.nationalite],["Site",S.lien]].filter(x=>x[1].trim()).map(([a,b])=>`<b>${a} :</b> ${esc(b.trim()).replace("@","<wbr>@")}`);
+ const img=S.photo?`<img src="${S.photo}" alt="">`:"";
+ const profil=sec("À propos de moi",acc&&`<div class="b d">${esc(acc)}</div>`);
+ const etat=f?(S.statut=="L"?"":f.diplomante?(S.statut=="1"?"1re année en cours":"2e année en cours"):"En cours"):"";
+ const formation=sec("Éducation et formation",(f?bloc(diplome(f),S.promo,ISTA+(etat?" – "+etat:"")):"")+inverse(S.formations.filter(x=>x.titre),"annee").map(x=>bloc(nomDip(x),x.annee,x.lieu)).join(""));
+ const comp=sec("Compétences professionnelles",liste(competences()));
+ const xs=inverse(S.exp.filter(x=>x.titre||x.org),"periode"),bl=(ts,pre)=>xs.filter(x=>ts.includes(x.type)).map(x=>bloc((pre&&x.type=="Stage"&&!/^stage/i.test(x.titre||"")?"Stage"+(x.titre?" : ":""):"")+(x.titre||""),x.periode,x.org,lignes(x.desc))).join("");
+ const exp=sec("Expérience professionnelle",bl(["Stage","Emploi"],1)),autres=sec("Projets",bl(["Projet"]))+sec("Bénévolat",bl(["Bénévolat"]));
+ const mat=S.langues.filter(x=>x.l&&x.n=="M").map(x=>x.l),autL=S.langues.filter(x=>x.l&&x.n&&x.n!="M");
+ const nivL=v=>(CECR.find(c=>c[0]==v)||[,""])[1];
+ const lang=sec("Langues",mat.map(l=>`<div class="b"><b>${esc(l)}</b> : langue maternelle</div>`).join("")+autL.map(x=>`<div class="b"><b>${esc(x.l)}</b> : ${esc(nivL(x.n))}</div>`).join(""));
+ const plus=lang+sec("Logiciels",liste(lignes(S.logiciels),1),"line")+sec("Compétences personnelles",liste(lignes(S.qual),1),"line")+sec("Permis de conduire",S.permis&&`<div class="b">${esc(S.permis.replace("Permis ","Catégorie "))}</div>`)+sec("Loisirs et centres d’intérêt",liste(lignes(S.interets),1),"line");
+ const corps=profil+(S.but=="stage"?formation+exp:exp+formation)+autres+comp;
+ el.className="cv m"+S.modele;el.style.setProperty("--c",S.couleur);
+ el.innerHTML=S.modele=="1"?`<div class="side">${img}${sec("Informations personnelles",ct.map(x=>`<div class="b">${x}</div>`).join(""))}${plus}</div><div class="main">${tete}${corps}</div>`
+ :S.modele=="2"?`<div class="main"><div class="hd"><div>${tete}<div class="ct">${ct.map(x=>`<span>${x}</span>`).join("")}</div></div>${img}</div>${corps}${plus&&`<div class="duo b">${plus}</div>`}</div>`
+ :`<div class="hd"><div>${tete}<div class="ct">${ct.map(x=>`<span>${x}</span>`).join("")}</div></div>${img}</div><div class="main">${corps}${plus&&`<div class="duo b">${plus}</div>`}</div>`;
+ ajuster()}
+/* une page A4 si possible en réduisant légèrement le texte, sinon coupure propre entre deux blocs */
+function ajuster(){const el=$("#cv"),mm=96/25.4,P=297*mm;el.style.minHeight="0";let ok=false;
+ for(const s of[1.08,1.04,1,.96,.92,.88,.85,.82]){el.style.setProperty("--s",s);if(el.offsetHeight<=P-2){ok=true;break}}
+ let n=1;
+ if(!ok){el.style.setProperty("--s",.96);
+  for(const col of el.querySelectorAll(".side,.main")){const bs=[...col.querySelectorAll("h2,.b")].filter(b=>!b.parentElement.closest(".duo"));
+   bs.forEach((b,i)=>{const top=b.offsetTop,fin=b.tagName=="H2"&&bs[i+1]?bs[i+1]:b,bas=fin.offsetTop+fin.offsetHeight,p=Math.floor(top/P);
+    if(bas>(p+1)*P-9*mm&&bas-top<P-24*mm){const v=document.createElement(b.tagName=="LI"?"li":"div");v.setAttribute("aria-hidden","true");b.before(v);v.style.height=(p+1)*P-v.offsetTop+"px";b.style.paddingTop="12mm"}})}
+  n=Math.ceil((el.offsetHeight-2)/P)}
+ el.style.minHeight=n*297-.1+"mm";$("#pg").textContent=n>2?n+" pages : ne dépassez pas 2 pages":n>1?"2 pages A4 (maximum conseillé)":"1 page A4";
+ const w=$("#view").clientWidth-(innerWidth<=960?28:48),z=Math.min(1,w/el.offsetWidth);el.style.transform=`scale(${z})`;$("#wrap").style.width=el.offsetWidth*z+"px";$("#wrap").style.height=el.offsetHeight*z+"px"}
+
+/* ---------- actions ---------- */
+const maj=()=>{sauver();cv();document.querySelectorAll("[data-add]").forEach(s=>{if(s!==document.activeElement||!s.value)s.innerHTML=opts(s.dataset.add,JSON.parse(s.dataset.l))})};
+const poser=(k,v)=>{const p=k.split("."),l=p.pop();p.reduce((o,x)=>o[x]??(o[x]={}),S)[l]=v};
+const refaire=q=>{form();maj();$(q)?.focus()};
+const connus=()=>{const m=metier();return m?[...m.stages,...m.projets,...postes()]:[]};
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(t.tagName!="SELECT")return;
+ if(d.add){if(!t.value)return;const k=d.add;poser(k,[...lignes(val(k)),t.value].join("\n"));$(`[data-k="${k}"]`).value=val(k);t.value="";maj()}
+ else if(d.ch){const k=d.ch,fm=k.match(/^formations\.(\d+)\.titre$/);if(fm){delete S.formations[fm[1]].filiere;AUTRE.delete(`formations.${fm[1]}.filiere`)}
+  if(t.value=="*"){AUTRE.add(k);poser(k,"");refaire(`[data-k="${k}"]`)}else{AUTRE.delete(k);poser(k,t.value);refaire(`[data-ch="${k}"]`)}}
+ else if("mail"in d){if(!t.value)return;const u=x=>x.trim().toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");S.email=(S.email.split("@")[0].trim()||[u(S.prenom),u(S.nom)].filter(Boolean).join("."))+t.value;$('[data-k="email"]').value=S.email;$('[data-w="email"]').textContent="";t.value="";maj()}
+
+ else if("ton"in d&&t.value){S.ton=t.value;S.accroche=null;refaire("[data-ton]")}});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.k){const k=t.dataset.k,pi=k=="accord"?postes().indexOf(S.poste):-1,m=k.match(/^exp\.(\d+)\.type$/);
+  if(m&&connus().includes(S.exp[m[1]].titre)){S.exp[m[1]].titre="";AUTRE.delete(`exp.${m[1]}.titre`)}
+  poser(k,t.value);if(pi>=0)S.poste=postes()[pi];if(k=="accord")t.dataset.r="";if(t.dataset.r!==undefined)form();maj()}
+ else if("acc"in t.dataset){const av=S.accroche;S.accroche=t.value;maj();const vt=$("[data-ton]");if(!vt.querySelector('[value=""]'))vt.insertAdjacentHTML("afterbegin",'<option value="">Texte modifié par vous</option>');vt.value="";if(av===null&&!t.nextElementSibling)t.parentElement.insertAdjacentHTML("afterend",'<button class="lnk" data-a="auto">Revenir au texte automatique</button>')}
+ else if(t.dataset.c){const c=S.comp[S.filiere]??={};t.checked?c[t.dataset.c]=F().competences[t.dataset.c]:delete c[t.dataset.c];form();$("#k"+t.dataset.c)?.focus();maj()}
+});
+document.addEventListener("focusout",e=>{const k=e.target.dataset?.k,w=k&&$(`[data-w="${k}"]`);if(!w)return;const v=e.target.value.trim();w.textContent=v&&k=="tel"&&!telOk(v)?"Numéro inhabituel : 10 chiffres attendus, ou +212 suivi de 9 chiffres.":v&&k=="email"&&!mailOk(v)?"Adresse incomplète, exemple : prenom.nom@gmail.com":""});
+const nomFic=()=>("CV_"+[S.prenom,S.nom].map(x=>x.trim()).filter(Boolean).join("_")).replace(/[^\p{L}\p{N}_-]+/gu,"_").replace(/_$/,"");
+const TITRE=document.title;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const{a,i,l}=b.dataset;
+ if(a=="go")return aller(+i);
+ if(a=="add")S[l].push(l=="exp"?{type:"Stage"}:l=="langues"?{l:"",n:""}:{});
+ if(a=="del"){S[l].splice(+i,1);AUTRE.clear()}
+ if(a=="edit"){edit=+i;form();$(".edit").focus();return}
+ if(a=="ok"){edit=null;const c=S.comp[S.filiere];for(const k in c)if(!c[k].trim())delete c[k]}
+ if(a=="all"){edit=null;const c=S.comp[S.filiere]??={};F().competences.forEach((t,j)=>c[j]??=t)}
+ if(a=="none"){edit=null;S.comp[S.filiere]={}}
+ if(a=="auto")S.accroche=null;
+ if(a=="col")S.couleur=i;
+ if(a=="nophoto")S.photo="";
+ if(a=="pdf")return telechargerPDF();
+ if(a=="print"){document.title=nomFic();cv();setTimeout(()=>window.print(),50);return}
+ if(a=="exp"){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"})),x=document.createElement("a");x.href=u;x.download=nomFic()+".json";x.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
+ if(a=="raz"){if(!b.dataset.sur){b.dataset.sur=1;b.textContent="Cliquer encore pour tout effacer définitivement";return}
+  AUTRE.clear();S=vide();try{localStorage.removeItem(CLE)}catch(x){}aller(0);cv();$("#saved").textContent="Réponses effacées";return}
+ form();maj();
+ if(a=="add"){const c=document.querySelectorAll(".card");c[c.length-1]?.querySelector("input,select")?.focus()}});
+addEventListener("afterprint",()=>document.title=TITRE);
+document.addEventListener("change",async e=>{const k=e.target.dataset.f,f=k&&e.target.files[0];if(!f)return;
+ if(k=="photo")return lirePhoto(f);
+ try{const o=JSON.parse(await f.text());if(!o||!("filiere"in o))throw 0;AUTRE.clear();S=charger(o);aller(0);maj()}catch(x){$("#msg").textContent="Ce fichier n’est pas une sauvegarde de CV."}});
+/*PDF*/
+if(VISIONNEUSE)$(".top").insertAdjacentHTML("afterend",'<div class="vis" role="alert"><strong>Ouvrez ce fichier dans Chrome.</strong> La visionneuse actuelle (WhatsApp, gestionnaire de fichiers…) bloque souvent la photo et l’enregistrement du CV. Fermez cette page, touchez à nouveau le fichier, puis choisissez « Ouvrir avec » et Chrome (Safari sur iPhone).</div>');
+$("#tab").onclick=()=>{const v=$("#app").classList.toggle("see");$("#tab").textContent=v?"Modifier mes réponses":"Voir le CV";scrollTo(0,0);ajuster()};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(cv,120)});
+form();cv();document.fonts?.ready.then(cv);
+</script>
+</body></html>
