@@ -127,11 +127,14 @@ const NIVEAUX = /*NIVEAUX*/;
 const ISTA="ISTA Route Agouray, Meknès";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const vide=()=>({but:"stage",stageType:"stage de fin de formation",duree:"1 mois",debut:"",poste:"",contrat:"",prenom:"",nom:"",tel:"",email:"",ville:"",naissance:"",nationalite:"",permis:"",lien:"",photo:"",statut:"2",filiere:"",promo:"",formations:[],comp:{},perso:"",logiciels:"",exp:[],langues:[{l:"Arabe",n:"M"},{l:"Français",n:""}],qual:"",interets:"",accroche:null,ton:"0",accord:"m",modele:"1",couleur:"#0e4a66"});
+/* CV pour la banque nationale : consulté par plusieurs recruteurs, il ne s'adresse à aucune entreprise */
+const RECH={SE:"un stage ou un emploi",S:"un stage",E:"un emploi"};
+const vide=()=>({but:"stage",rech:"SE",mobilite:"",stageType:"stage de fin de formation",duree:"1 mois",debut:"",poste:"",contrat:"",prenom:"",nom:"",tel:"",email:"",ville:"",naissance:"",nationalite:"",permis:"",lien:"",photo:"",statut:"2",filiere:"",promo:"",formations:[],comp:{},perso:"",logiciels:"",exp:[],langues:[{l:"Arabe",n:"M"},{l:"Français",n:""}],qual:"",interets:"",accroche:null,ton:"0",accord:"m",modele:"1",couleur:"#0e4a66"});
 const CLE="cv-ista-agouray";
 let S=vide(),step=0,edit=null;try{step=Math.min(6,Math.max(0,+sessionStorage.getItem(CLE)||0))}catch(e){}
 /* n'accepte d'un fichier que les champs connus, du bon type */
 function charger(o){const v=vide();if(!o||typeof o!="object")return v;
+ if(!/^(banque|stage|emploi)$/.test(o.but))o={...o,but:"stage"};if(!RECH[o.rech])o={...o,rech:"SE"};
  for(const k in v){if(k=="accroche"){if(typeof o[k]=="string")v[k]=o[k]}else if(typeof o[k]==typeof v[k]&&Array.isArray(o[k])==Array.isArray(v[k])&&o[k]!==null)v[k]=o[k]}
  if(Array.isArray(o.qualites)&&!v.qual)v.qual=o.qualites.filter(x=>typeof x=="string").join("\n");
  if(typeof o.outils=="string"&&!v.logiciels)v.logiciels=o.outils;
@@ -148,10 +151,12 @@ const elide=(m,s)=>(/^[aeiouyhàâéèêëîïôûœ]/i.test(s)?m.slice(0,-1)+"�
 const competences=()=>{const f=F(),c=S.comp[S.filiere]||{};return[...(f?f.competences.map((_,i)=>c[i]).filter(Boolean):[]),...lignes(S.perso)]};
 const diplome=f=>!f.diplomante?`Formation qualifiante : ${f.nom}`:f.nom.startsWith(f.niveau)?f.nom:`${f.niveau}, filière ${f.nom}`;
 function dispo(d){d=d.trim().replace(/^(à partir (du|de|d['’])|dès( le)?)\s*/i,"");if(!d)return"";if(/^imm/i.test(d))return"immédiatement";d=d.replace(/^[A-ZÉ]/,c=>c.toLowerCase());return"à partir "+(/^\d/.test(d)?"du "+d:elide("de",d))}
-function recherche(){return S.but=="stage"?[S.stageType,S.duree&&"durée : "+S.duree,S.debut&&"disponible "+dispo(S.debut)]:[S.poste?"poste : "+S.poste:"emploi",S.contrat,S.debut&&"disponible "+dispo(S.debut)]}
+function recherche(){if(S.but=="banque"){const d=new Date();return["Disponible pour "+RECH[S.rech]+(S.debut&&dispo(S.debut)?" "+dispo(S.debut):""),S.mobilite&&"Mobilité : "+S.mobilite,"CV mis à jour en "+d.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})]}
+ return S.but=="stage"?[S.stageType,S.duree&&"durée : "+S.duree,S.debut&&"disponible "+dispo(S.debut)]:[S.poste?"poste : "+S.poste:"emploi",S.contrat,S.debut&&"disponible "+dispo(S.debut)]}
 function accrocheAuto(){const f=F();if(!f)return"";let q;
  if(f.diplomante)q=S.statut=="L"?`Titulaire du diplôme de ${diplome(f)}, obtenu à l’ISTA Route Agouray de Meknès`:`Stagiaire en ${S.statut}${S.statut=="1"?"re":"e"} année (${diplome(f)}) à l’ISTA Route Agouray de Meknès`;
  else q=S.statut=="L"?`Titulaire d’une attestation de formation « ${f.nom} » de l’ISTA Route Agouray de Meknès`:`En formation qualifiante « ${f.nom} » à l’ISTA Route Agouray de Meknès`;
+ if(S.but=="banque")return`${q}, disponible pour ${RECH[S.rech]} dans le secteur « ${f.secteur} »${dispo(S.debut)?", "+dispo(S.debut):""}.`+(S.ton=="1"?" Je souhaite mettre en pratique les acquis de ma formation et développer mes compétences sur le terrain.":"");
  let r=S.but=="stage"?`je recherche un ${S.stageType}${S.duree?" d’une durée "+(S.duree=="1 mois"?"d’un mois":elide("de",S.duree)):""}`:S.poste?`je recherche un poste ${elide("de",S.poste.trim().replace(/^[A-ZÀ-Ý](?=[a-zà-ÿ])/,c=>c.toLowerCase()))}${S.contrat?" ("+S.contrat+")":""}`:`je recherche un emploi${S.contrat?" ("+S.contrat+")":""} dans mon domaine`;
  const d=dispo(S.debut);if(d)r+=d=="immédiatement"?", avec une disponibilité immédiate":", "+d;
  const fin=S.but=="stage"?" Je souhaite mettre en pratique les acquis de ma formation et apprendre au contact de vos équipes.":" Je souhaite mettre les compétences acquises en formation au service de votre entreprise.";
@@ -181,18 +186,18 @@ const metier=()=>PROP.metiers[PROP.filieres[S.filiere]?.[0]];
 const postes=()=>(PROP.filieres[S.filiere]||[]).slice(1).map(x=>{const[m,s]=x.split("|"),i=s.indexOf(" "),f=i<0?s:s.slice(0,i),q=i<0?"":s.slice(i);return(S.accord=="f"?f:m)+q});
 const titres=t=>{const m=metier();return!m?[]:t=="Emploi"?postes():t=="Bénévolat"?[]:t=="Projet"?m.projets:m.stages};
 const sel=(k,l,op,o={})=>`<label class="f ${o.w?"w":""}">${l}<select data-k="${k}" ${o.r?"data-r":""}>${op.map(x=>{const[v,t]=Array.isArray(x)?x:[x,x||"—"];return`<option value="${esc(v)}" ${val(k)==v?"selected":""}>${esc(t)}</option>`}).join("")}</select></label>`;
-const radio=(v,t,d)=>`<label><input type="radio" name="but" data-k="but" data-r value="${v}" ${S.but==v?"checked":""}><span><strong>${t}</strong>${d}</span></label>`;
+const radio=(v,t,d,w)=>`<label class="${w?"w":""}"><input type="radio" name="but" data-k="but" data-r value="${v}" ${S.but==v?"checked":""}><span><strong>${t}</strong>${d}</span></label>`;
 const VUES=[
 ()=>{const niv=[...new Set(FILIERES.map(f=>f.groupe))],f=F();return`<h1>À quoi servira ce CV ?</h1><p class="lead">Votre filière permet de vous proposer des réponses toutes prêtes dans la suite du formulaire.</p>
- <div class="big">${radio("stage","Demander un stage","La formation passe avant l’expérience.")}${radio("emploi","Postuler à un emploi","L’expérience passe avant la formation.")}</div>
+ <div class="big">${radio("stage","Demander un stage","La formation passe avant l’expérience.")}${radio("emploi","Postuler à un emploi","L’expérience passe avant la formation.")}${radio("banque","Banque nationale des CV de l’OFPPT","CV général, consulté par plusieurs recruteurs : il ne s’adresse à aucune entreprise.",1)}</div>
  <div class="g"><label class="f w">Filière à l’ISTA Route Agouray<select data-k="filiere" data-r><option value="">Choisir une filière</option>${niv.map(n=>`<optgroup label="${esc(n)}">${FILIERES.filter(f=>f.groupe==n).map(f=>`<option value="${f.code}" ${f.code==S.filiere?"selected":""}>${esc(f.nom)}</option>`).join("")}</optgroup>`).join("")}</select></label>
  ${sel("statut","Votre situation",f&&!f.diplomante?[["2","Formation en cours"],["L","Formation terminée"]]:[["1","Stagiaire en 1re année"],["2","Stagiaire en 2e année"],["L","Lauréat (diplôme obtenu)"]])}
- ${S.but=="stage"?sel("stageType","Type de stage",["stage de découverte","stage de perfectionnement","stage de fin de formation","stage de pré-embauche"])+sel("duree","Durée",["","2 semaines","1 mois","2 mois","3 mois","6 mois"])
+ ${S.but=="banque"?sel("rech","Disponible pour",[["SE","Un stage ou un emploi"],["S","Un stage"],["E","Un emploi"]])+(f?sel("accord","Accord du métier",[["m","Masculin"],["f","Féminin"]]):"")+cho("poste","Métier <small>(facultatif, sinon la filière est affichée)</small>",postes(),1)+inp("mobilite","Mobilité",{h:"(facultatif)",p:"ville, région ou tout le pays",w:1}):S.but=="stage"?sel("stageType","Type de stage",["stage de découverte","stage de perfectionnement","stage de fin de formation","stage de pré-embauche"])+sel("duree","Durée",["","2 semaines","1 mois","2 mois","3 mois","6 mois"])
  :(f?sel("accord","Accord du métier",[["m","Masculin"],["f","Féminin"]]):"")+cho("poste","Poste visé",postes(),1)+sel("contrat","Type de contrat",[["","Indifférent"],"CDI","CDD","Intérim"])}
- ${inp("debut","Disponible à partir de",{p:"mois, date ou « immédiatement »",w:1})}</div>`},
+ ${inp("debut","Disponible à partir de",{p:"mois, date ou « immédiatement »",w:1,h:S.but=="banque"?"(facultatif)":""})}</div>`},
 ()=>`<h1>Vos coordonnées</h1><p class="lead">Le téléphone et l’e-mail sont indispensables pour que l’entreprise vous réponde.</p>
  <div class="g">${inp("prenom","Prénom",{a:"given-name"})}${inp("nom","Nom",{a:"family-name"})}${inp("tel","Téléphone",{t:"tel",p:"06 12 34 56 78",a:"tel"})}<div>${inp("email","E-mail",{t:"email",p:"prenom.nom@gmail.com",a:"email"})}<select class="add" data-mail aria-label="Compléter l’adresse e-mail"><option value="">Compléter avec…</option>${PROP.mails.map(m=>`<option>${m}</option>`).join("")}</select></div>
- ${inp("ville","Adresse, ville")}${inp("naissance","Date de naissance",{h:"(facultatif)",p:"15/03/2006"})}${cho("nationalite","Nationalité <small>(facultatif)</small>",["Marocaine"])}${sel("permis","Permis de conduire",[["","Ne pas afficher"],"Permis A","Permis B","Permis C","Permis A et B","Permis B et C"])}${inp("lien","LinkedIn ou site",{h:"(facultatif)"})}</div>
+ ${S.but=="banque"?inp("ville","Ville",{h:"(sans adresse complète)"}):inp("ville","Adresse, ville")}${inp("naissance","Date de naissance",{h:"(facultatif)",p:"15/03/2006"})}${cho("nationalite","Nationalité <small>(facultatif)</small>",["Marocaine"])}${sel("permis","Permis de conduire",[["","Ne pas afficher"],"Permis A","Permis B","Permis C","Permis A et B","Permis B et C"])}${inp("lien","LinkedIn ou site",{h:"(facultatif)"})}</div>
  <h3>Photo <span class="hint">(facultatif)</span></h3><div class="ph">${S.photo?`<img src="${S.photo}" alt="Votre photo"><label class="btn pick">Changer<input type="file" accept="image/*" data-f="photo"></label><button class="lnk" data-a="nophoto">Retirer</button><span class="hint" id="mphoto" role="status"></span>`:`<label class="btn pick">Choisir une photo<input type="file" accept="image/*" data-f="photo"></label><span class="hint" id="mphoto" role="status">Portrait de face, fond clair.</span>`}</div>`,
 ()=>{const f=F();return`<h1>Votre formation</h1><p class="lead">Indiquez la période, puis vos autres diplômes.</p>
  ${f?`<p><strong>${esc(diplome(f))}</strong><br>${ISTA} <button class="lnk" data-a="go" data-i="0">Modifier la filière</button></p>`:`<p><button class="btn p" data-a="go" data-i="0">Choisir ma filière</button></p>`}
@@ -230,9 +235,9 @@ const liste=(a,sp)=>a.length?`<ul>${a.map((x,i)=>`<li class="k b"><i>${esc(x)}${
 const bloc=(t,p,o,d)=>`<div class="x b"><div><b>${esc(t)}</b><span>${esc(p)}</span></div>${o?`<div class="org">${esc(o)}</div>`:""}${d?.length>1?`<ul>${d.map(x=>`<li class="k"><i>${esc(x)}</i></li>`).join("")}</ul>`:d?.length?`<div>${esc(d[0])}</div>`:""}</div>`;
 function cv(){const f=F(),el=$("#cv"),acc=(S.accroche??accrocheAuto()).trim();
  const nom=`<div class="n">${esc((S.prenom.trim()+" "+S.nom.trim().toLocaleUpperCase("fr")).trim()||"Prénom NOM")}</div>`;
- const titre=S.but=="emploi"&&S.poste.trim()?S.poste.trim().replace(/^./,c=>c.toLocaleUpperCase("fr")):f?f.nom:"";
+ const titre=S.but!="stage"&&S.poste.trim()?S.poste.trim().replace(/^./,c=>c.toLocaleUpperCase("fr")):f?f.nom:"";
  const r=recherche().filter(Boolean).join(" · "),tete=nom+(titre?`<div class="t">${esc(titre)}</div>`:"")+`<div class="o">${esc(S.but=="emploi"&&S.poste.trim()?recherche().slice(1).filter(Boolean).join(" · ").replace(/^./,c=>c.toUpperCase()):r[0].toUpperCase()+r.slice(1))}</div>`;
- const ct=[["Téléphone",S.tel],["E-mail",S.email],["Adresse",S.ville],["Date de naissance",S.naissance],["Nationalité",S.nationalite],["Site",S.lien]].filter(x=>x[1].trim()).map(([a,b])=>`<b>${a} :</b> ${esc(b.trim()).replace("@","<wbr>@")}`);
+ const ct=[["Téléphone",S.tel],["E-mail",S.email],[S.but=="banque"?"Ville":"Adresse",S.ville],["Date de naissance",S.naissance],["Nationalité",S.nationalite],["Site",S.lien]].filter(x=>x[1].trim()).map(([a,b])=>`<b>${a} :</b> ${esc(b.trim()).replace("@","<wbr>@")}`);
  const img=S.photo?`<img src="${S.photo}" alt="">`:"";
  const profil=sec("À propos de moi",acc&&`<div class="b d">${esc(acc)}</div>`);
  const etat=f?(S.statut=="L"?"":f.diplomante?(S.statut=="1"?"1re année en cours":"2e année en cours"):"En cours"):"";
@@ -244,7 +249,7 @@ function cv(){const f=F(),el=$("#cv"),acc=(S.accroche??accrocheAuto()).trim();
  const nivL=v=>(CECR.find(c=>c[0]==v)||[,""])[1];
  const lang=sec("Langues",mat.map(l=>`<div class="b"><b>${esc(l)}</b> : langue maternelle</div>`).join("")+autL.map(x=>`<div class="b"><b>${esc(x.l)}</b> : ${esc(nivL(x.n))}</div>`).join(""));
  const plus=lang+sec("Logiciels",liste(lignes(S.logiciels),1),"line")+sec("Compétences personnelles",liste(lignes(S.qual),1),"line")+sec("Permis de conduire",S.permis&&`<div class="b">${esc(S.permis.replace("Permis ","Catégorie "))}</div>`)+sec("Loisirs et centres d’intérêt",liste(lignes(S.interets),1),"line");
- const corps=profil+(S.but=="stage"?formation+exp:exp+formation)+autres+comp;
+ const corps=profil+(S.but=="stage"||S.but=="banque"&&!(S.statut=="L"&&exp)?formation+exp:exp+formation)+autres+comp;
  el.className="cv m"+S.modele;el.style.setProperty("--c",S.couleur);
  el.innerHTML=S.modele=="1"?`<div class="side">${img}${sec("Informations personnelles",ct.map(x=>`<div class="b">${x}</div>`).join(""))}${plus}</div><div class="main">${tete}${corps}</div>`
  :S.modele=="2"?`<div class="main"><div class="hd"><div>${tete}<div class="ct">${ct.map(x=>`<span>${x}</span>`).join("")}</div></div>${img}</div>${corps}${plus&&`<div class="duo b">${plus}</div>`}</div>`

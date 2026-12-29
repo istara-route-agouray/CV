@@ -1,6 +1,6 @@
 # Générateur de CV – ISTA Route Agouray, Meknès
 
-Application web qui crée un CV professionnel (stage ou emploi) à partir d'un formulaire, pour les stagiaires et lauréats.
+Application web qui crée un CV professionnel (banque nationale des CV de l'OFPPT, stage ou emploi) à partir d'un formulaire, pour les stagiaires et lauréats.
 
 - `index.html` : l'application complète, en un seul fichier. Elle fonctionne aussi hors ligne.
 - `src/` : les sources. `propositions.js` contient les propositions des menus déroulants.

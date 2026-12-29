@@ -17,7 +17,7 @@ D=[]
 for r in wb["Filières"].iter_rows(min_row=2,values_only=True):
     if r[0]!=E: continue
     dip="Diplômante" in r[8]
-    D.append(dict(code=r[9],niveau=r[1],groupe=r[1] if dip else "Formations qualifiantes",diplomante=dip,nom=acc(r[2].strip()),competences=comp[r[9]]))
+    D.append(dict(code=r[9],niveau=r[1],groupe=r[1] if dip else "Formations qualifiantes",diplomante=dip,nom=acc(r[2].strip()),secteur=acc(r[3].strip()),competences=comp[r[9]]))
     assert len(comp[r[9]])==int(r[6]),r[2]
 # filières diplômantes de tous les établissements du fichier, par niveau (pour « autres diplômes »)
 N={}
